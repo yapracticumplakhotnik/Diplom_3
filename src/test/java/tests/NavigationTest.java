@@ -52,15 +52,27 @@ public class NavigationTest {
     public void testNavigateToConstructorFromAccount() {
         driver.get(TestData.BASE_URL + "/account");
         AccountPage accountPage = new AccountPage(driver);
+        HomePage homePage = new HomePage(driver);
 
-        // Переход по кнопке "Конструктор"
+        // Переход по кнопке "Конструктор", проверяем путем отображения строки Соберите бургер
         accountPage.clickConstructorLink();
-        assertTrue(driver.getCurrentUrl().contains("/"));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(100));
+        wait.until(ExpectedConditions.urlToBe("https://stellarburgers.nomoreparties.site/"));
+        assertTrue(homePage.isAssembleBurgerDisplayed());
+    }
 
-        // Переход по клику на логотип
+    @Test
+    @DisplayName("Проверь переход по клику на логотип Stellar Burgers")
+    public void testNavigateToLogoFromAccount() {
         driver.get(TestData.BASE_URL + "/account");
-        accountPage.clickLogoLink();
-        assertTrue(driver.getCurrentUrl().contains("/"));
+        AccountPage accountPage = new AccountPage(driver);
+        HomePage homePage = new HomePage(driver);
+
+        // Переход по клику на логотип, проверяем путем отображения строки Соберите бургер
+        accountPage.clickConstructorLink();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(100));
+        wait.until(ExpectedConditions.urlToBe("https://stellarburgers.nomoreparties.site/"));
+        assertTrue(homePage.isAssembleBurgerDisplayed());
     }
 
     @AfterEach

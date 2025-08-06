@@ -10,8 +10,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.HomePage;
-
+import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(AllureJunit5.class)
@@ -24,26 +27,42 @@ public class ConstructorTest {
         driver.get(TestData.BASE_URL);
     }
 
-    @Test
-    @DisplayName("Раздел «Конструктор» Проверь, что работают переходы к разделам:«Булки»,«Соусы»,«Начинки».")
-    public void testConstructorSections() {
-        HomePage homePage = new HomePage(driver);
 
-        // Проверяем переход к разделу "Булки"
+    @Test
+    @DisplayName("Раздел «Конструктор» Проверь, что работают переходы к разделам:«Булки»")
+    public void testConstructorSectionsBuns() {
+        HomePage homePage = new HomePage(driver);
         homePage.clickSaucesSection();
         homePage.clickBunsSection();
-        assertTrue(driver.findElement(By.xpath(".//h2[text()='Булки']")).isDisplayed());
-
-        // Проверяем переход к разделу "Соусы"
-
-        homePage.clickSaucesSection();
-        assertTrue(driver.findElement(By.xpath(".//h2[text()='Соусы']")).isDisplayed());
-
-        // Проверяем переход к разделу "Начинки"
-
-        homePage.clickFillingsSection();
-        assertTrue(driver.findElement(By.xpath(".//h2[text()='Начинки']")).isDisplayed());
+        //проверяем чтобы раздел был подчеркнут
+            WebElement bunsTabActive = driver.findElement(By.xpath("//span[text()='Булки']/parent::div[contains(@class, 'tab_tab__1SPyG tab_tab_type_current__2BEPc')]"));
+        assertTrue(bunsTabActive.isDisplayed(), "Раздел 'Булки' не выделен по умолчанию");
     }
+
+    @Test
+    @DisplayName("Раздел «Конструктор» Проверь, что работают переходы к разделам:«Соусы»")
+    void testConstructionSaucesSectionSwitching() {
+        HomePage homePage = new HomePage(driver);
+        homePage.clickSaucesSection();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        //проверяем чтобы раздел был подчеркнут
+        WebElement saucesTabActive = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//span[text()='Соусы']/parent::div[contains(@class, 'tab_tab__1SPyG tab_tab_type_current__2BEPc')]")));
+        assertTrue(saucesTabActive.isDisplayed(), "Раздел 'Соусы' не выделен после клика");
+    }
+
+    @Test
+    @DisplayName("Раздел «Конструктор» Проверь, что работают переходы к разделам:«Начинки».")
+    public void testConstructorFillingsSection() {
+        HomePage homePage = new HomePage(driver);
+       homePage.clickFillingsSection();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        //проверяем чтобы раздел был подчеркнут
+        WebElement fillingsTabActive = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//span[text()='Начинки']/parent::div[contains(@class, 'tab_tab__1SPyG tab_tab_type_current__2BEPc')]")));
+        assertTrue(fillingsTabActive.isDisplayed(), "Раздел 'Начинки' не выделен после клика");
+    }
+
 
     @AfterEach
     public void tearDown() {

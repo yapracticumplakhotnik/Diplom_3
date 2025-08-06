@@ -10,6 +10,7 @@ public class HomePage extends BasePage {
     private final By saucesSection = By.xpath(".//span[text()='Соусы']");
     private final By fillingsSection = By.xpath(".//span[text()='Начинки']");
     private final By orderButton = By.xpath(".//button[text()='Оформить заказ']");
+    private final By assembleBurger = By.xpath(".//h1[text()='Соберите бургер']");
 
     public HomePage(WebDriver driver) {
         super(driver);
@@ -36,5 +37,8 @@ public class HomePage extends BasePage {
 
     public boolean isOrderButtonDisplayed() {
         return isElementDisplayed(orderButton);
+    }
+    public boolean isAssembleBurgerDisplayed(){
+        return isElementDisplayed(assembleBurger);
     }
 }
